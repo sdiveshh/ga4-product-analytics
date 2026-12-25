@@ -1,0 +1,6 @@
+Mobile conversion: 7.39%
+Desktop conversion: 7.01%
+Chi-square p-value: 0.0842
+Mobile revenue per buyer: 82.31
+Desktop revenue per buyer: 81.89
+T-test p-value: 0.9011

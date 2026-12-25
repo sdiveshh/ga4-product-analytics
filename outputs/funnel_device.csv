@@ -1,0 +1,4 @@
+device,viewed,added_to_cart,began_checkout,purchased,view_to_cart_%,cart_to_checkout_%,checkout_to_buy_%,overall_%
+desktop,44819,8766,3031,1550,19.56,34.58,51.14,3.46
+mobile,30501,6059,2149,1140,19.86,35.47,53.05,3.74
+tablet,1700,321,113,61,18.88,35.2,53.98,3.59
