@@ -47,13 +47,17 @@ def retention_report(data):
     retention.index = retention.index.strftime("%d %b")
     retention.round(2).to_csv("outputs/retention.csv")
 
-    plt.figure(figsize=(12, 7))
-    sns.heatmap(retention.drop(columns=0), annot=True, fmt=".1f", cmap="Blues")
-    plt.title("Weekly retention (%)")
-    plt.xlabel("Weeks after first visit")
-    plt.ylabel("First visit week")
+    plot_data = retention.drop(columns=0).dropna(how="all")
+    plt.figure(figsize=(11.9, 5.35))
+    sns.heatmap(plot_data, annot=True, fmt=".1f", cmap="Blues", cbar=False,
+                annot_kws={"size": 13})
+    plt.title("Weekly retention (%)", fontsize=18)
+    plt.xlabel("Weeks after first visit", fontsize=14)
+    plt.ylabel("First visit week", fontsize=14)
+    plt.xticks(fontsize=13)
+    plt.yticks(fontsize=13, rotation=0)
     plt.tight_layout()
-    plt.savefig("outputs/retention_heatmap.png")
+    plt.savefig("outputs/retention_heatmap.png", dpi=150)
     plt.close()
 
 

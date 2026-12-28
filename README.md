@@ -18,9 +18,38 @@ from the Google Merchandise Store (Nov 2020 - Jan 2021).
 | Began checkout | Started checkout after adding to cart |
 | Purchased | Completed a purchase after starting checkout |
 
-## Run
+## Setup and run
+
+You need Python 3.10+, a Google account and the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install).
+
+**1. Create a Google Cloud project.** Open the [BigQuery console](https://console.cloud.google.com/bigquery), create a project and copy its Project ID. The free BigQuery sandbox needs no billing account.
+
+**2. Sign in and enable BigQuery**
+
+    gcloud auth login
+    gcloud config set project YOUR_PROJECT_ID
+    gcloud services enable bigquery.googleapis.com
+    gcloud auth application-default login
+
+The last command lets the Python script use your account. No key file is needed, and none should be committed.
+
+**3. Set up Python** (Windows PowerShell)
+
+    git clone https://github.com/sdiveshh/ga4-product-analytics.git
+    cd ga4-product-analytics
+    python -m venv .venv
+    .venv\Scripts\Activate.ps1
     pip install -r requirements.txt
-    python analysis.py YOUR_GCP_PROJECT_ID
+
+On macOS or Linux, activate with `source .venv/bin/activate`.
+
+**4. Run**
+
+    python analysis.py YOUR_PROJECT_ID
+
+Results are saved in `outputs/`.
+
+**Google Colab instead:** upload the project, then run `from google.colab import auth; auth.authenticate_user()` followed by `%run analysis.py YOUR_PROJECT_ID`.
 
 ## Results
 - 19.7% of product-view sessions added to cart, the biggest drop in the funnel.
